@@ -1,0 +1,39 @@
+---
+import { contacto } from '@/data/site';
+import Flecha from './icons/Flecha.astro';
+---
+
+<section class="mx-auto max-w-[1240px] px-5 py-10" aria-labelledby="plataforma-titulo">
+  <div class="bg-puntos-noche flex flex-wrap items-center gap-x-14 gap-y-10 overflow-hidden rounded-[28px] bg-grafito p-7 text-papel md:p-12">
+    <div class="min-w-0 flex-[1_1_340px]">
+      <h2 id="plataforma-titulo" class="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.05] font-extrabold tracking-[-0.03em]">
+        Detrás del método hay una plataforma propia: IngenIA.
+      </h2>
+      <p class="mt-[18px] max-w-[40ch] text-noche-texto">
+        Cada ensayo queda registrado y el equipo ve, semana a semana, quién necesita apoyo y en qué.
+      </p>
+      <a
+        href={contacto.ingenia}
+        class="mt-7 inline-flex h-14 items-center gap-2.5 rounded-full bg-papel px-6 font-semibold text-grafito no-underline hover:bg-white"
+      >
+        Entrar a IngenIA
+        <Flecha class="size-3.5" />
+      </a>
+    </div>
+    <figure class="m-0 min-w-0 flex-[1_1_560px] overflow-hidden rounded-[14px] border border-noche-linea bg-[#111318] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
+      <div class="flex h-8 items-center gap-[7px] border-b border-noche-linea bg-[#26282d] px-3.5" aria-hidden="true">
+        <span class="size-2.5 rounded-full bg-[#4a4d54]"></span>
+        <span class="size-2.5 rounded-full bg-[#4a4d54]"></span>
+        <span class="size-2.5 rounded-full bg-[#4a4d54]"></span>
+        <span class="ml-3 text-xs text-[#9a9ea3]">app.preuingenia.cl</span>
+      </div>
+      <div
+        class="flex aspect-[16/8] w-full items-center justify-center bg-[#1a1c21] text-sm text-[#a9adb2]"
+        role="img"
+        aria-label="Espacio para una captura de IngenIA, vista alumno"
+      >
+        Captura de IngenIA, vista alumno
+      </div>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/ingenia-logo.png';
+import { contacto } from '@/data/site';
+---
+
+<section id="contacto" class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 px-5 pt-20 pb-24 md:px-7 md:pt-32 md:pb-[120px]">
+  <div class="min-w-0 flex-[1_1_520px]">
+    <h2 class="titular max-w-[13ch] text-[clamp(3.25rem,7vw,6.5rem)] leading-[0.95]">
+      Parte con un diagnóstico gratuito.
+    </h2>
+    <p class="mt-8 max-w-[42ch] text-grafito-2">
+      Escríbenos y vemos en qué nivel estás y qué necesitas ajustar. Sin formularios ni compromiso.
+      Respondemos en menos de 24 horas, de lunes a sábado.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+      <a
+        href={contacto.whatsapp}
+        class="inline-flex h-[60px] items-center rounded-full bg-grafito px-[30px] text-lg font-semibold text-papel-claro no-underline hover:bg-black"
+      >
+        Escríbenos por WhatsApp
+      </a>
+      <address class="text-base leading-snug text-grafito-2 not-italic">
+        <a href={`tel:${contacto.telefono.replaceAll(' ', '')}`} class="font-bold text-grafito no-underline">
+          {contacto.telefono}
+        </a>
+        <br />
+        {contacto.direccion}
+      </address>
+    </div>
+  </div>
+
+  <!-- Conversación de ejemplo: muestra el canal, no es un mensaje real -->
+  <div
+    aria-hidden="true"
+    class="min-w-0 flex-[0_1_500px] rotate-[1.5deg] rounded-[28px] bg-[#e9e4db] p-[26px] shadow-[0_30px_60px_-30px_rgb(28_29_33/0.45)]"
+  >
+    <div class="flex items-center gap-3.5 border-b border-grafito/[0.08] px-1 pt-1 pb-5">
+      <span class="flex size-[60px] items-center justify-center rounded-full bg-papel-claro">
+        <Image src={logo} alt="" width={92} class="h-auto w-[46px]" />
+      </span>
+      <div>
+        <p class="text-xl font-bold">Ingenia Valdivia</p>
+        <p class="text-[15px] text-gris">Responde en menos de 24 horas</p>
+      </div>
+    </div>
+    <div class="flex min-h-[230px] flex-col gap-3.5 pt-7">
+      <p class="max-w-[82%] self-end rounded-[18px_18px_4px_18px] bg-[#d9fdd3] px-[18px] py-3.5 text-xl leading-[1.4] shadow-[0_1px_1px_rgb(28_29_33/0.08)]">
+        Hola, quiero hacer el diagnóstico gratuito.
+      </p>
+      <p class="flex gap-1.5 self-start rounded-[18px_18px_18px_4px] bg-white px-5 py-[18px] shadow-[0_1px_1px_rgb(28_29_33/0.08)]">
+        <span class="size-[9px] rounded-full bg-[#9aa0a6]"></span>
+        <span class="size-[9px] rounded-full bg-[#b7bcc0]"></span>
+        <span class="size-[9px] rounded-full bg-[#d2d6d8]"></span>
+      </p>
+    </div>
+  </div>
+</section>

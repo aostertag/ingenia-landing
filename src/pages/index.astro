@@ -1,0 +1,30 @@
+---
+import Ciclo from '@/components/Ciclo.astro';
+import Contacto from '@/components/Contacto.astro';
+import Correcciones from '@/components/Correcciones.astro';
+import Diagnostico from '@/components/Diagnostico.astro';
+import Equipo from '@/components/Equipo.astro';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import Hero from '@/components/Hero.astro';
+import Plataforma from '@/components/Plataforma.astro';
+import Resultados from '@/components/Resultados.astro';
+import WhatsAppFab from '@/components/WhatsAppFab.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Diagnostico />
+    <Correcciones />
+    <Ciclo />
+    <Resultados />
+    <Equipo />
+    <Plataforma />
+    <Contacto />
+  </main>
+  <Footer />
+  <WhatsAppFab />
+</Base>

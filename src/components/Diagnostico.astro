@@ -1,0 +1,68 @@
+---
+import { hojaRespuestas } from '@/data/site';
+
+const filas = hojaRespuestas.marcas.map((marca, i) => ({
+  numero: hojaRespuestas.desde + i,
+  burbujas: hojaRespuestas.alternativas.map((letra) => ({
+    letra,
+    estado: letra !== marca.elegida ? 'vacia' : marca.ok ? 'correcta' : 'error',
+  })),
+}));
+
+const giros = ['-rotate-2', 'rotate-[1.5deg]', '-rotate-1'];
+---
+
+<section id="metodo" class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 px-5 py-16 md:px-7 md:py-24">
+  <div class="max-w-[560px] min-w-0 flex-[1_1_420px]">
+    <h2 class="h2-seccion">
+      El problema no es que estudies poco. Es que nadie te dijo qué estás haciendo mal.
+    </h2>
+    <p class="mt-7 text-pretty text-grafito-2">
+      Haces ensayo tras ensayo, sacas un puntaje y al mes siguiente vuelves al mismo. Más clases
+      sin diagnóstico te dejan en el mismo techo, solo que más cansado.
+    </p>
+    <p class="mt-4 text-pretty text-grafito-2">
+      En Ingenia cada ensayo termina en un perfil de error: en qué eje fallas, qué habilidad te
+      falta y qué ejercicios hacer mañana.
+    </p>
+  </div>
+
+  <figure class="m-0 flex min-w-0 flex-[1_1_520px] flex-wrap items-center justify-center gap-6">
+    <div
+      class="w-max -rotate-[1.5deg] rounded-md bg-hoja px-7 pt-7 pb-6 shadow-[0_1px_2px_rgb(28_29_33/0.08),0_24px_48px_-20px_rgb(28_29_33/0.28)]"
+    >
+      <div class="mb-4 border-b border-[#e3e5e2] pb-3.5">
+        <p class="text-base leading-tight font-bold text-grafito">Ensayo M1</p>
+        <p class="mt-0.5 text-[13px] text-gris">Hoja de respuestas</p>
+      </div>
+      <ol class="flex flex-col gap-3" role="list" aria-label="Respuestas marcadas, con los errores encerrados">
+        {
+          filas.map((fila) => (
+            <li class="flex items-center gap-2.5">
+              <span class="w-6 text-right text-[13px] text-gris tabular-nums">{fila.numero}</span>
+              {fila.burbujas.map((b) => (
+                <span
+                  class:list={[
+                    'flex size-[30px] items-center justify-center rounded-full text-xs',
+                    b.estado === 'vacia' && 'border-[1.5px] border-[#a3a8ac] text-gris',
+                    b.estado !== 'vacia' && 'border-[1.5px] border-grafito bg-grafito text-hoja',
+                    b.estado === 'error' &&
+                      'shadow-[0_0_0_3px_var(--color-hoja),0_0_0_6px_var(--color-naranjo-tinta)]',
+                  ]}
+                  aria-label={b.estado === 'error' ? `${b.letra}, incorrecta` : undefined}
+                >
+                  {b.letra}
+                </span>
+              ))}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <figcaption class="flex flex-[0_1_220px] flex-col gap-[22px] font-hand text-[27px] leading-[1.1] text-naranjo-tinta">
+      {hojaRespuestas.notas.map((nota, i) => <span class={giros[i]}>{nota}</span>)}
+      <span class="font-sans text-sm leading-snug text-gris">Ejemplo de diagnóstico</span>
+    </figcaption>
+  </figure>
+</section>

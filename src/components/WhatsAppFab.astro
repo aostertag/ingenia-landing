@@ -1,0 +1,17 @@
+---
+import { contacto } from '@/data/site';
+---
+
+<a
+  href={contacto.whatsapp}
+  aria-label="Escríbenos por WhatsApp"
+  class="fixed right-4 bottom-4 z-[60] flex size-[60px] items-center justify-center rounded-full bg-whatsapp shadow-[0_12px_28px_-10px_rgb(28_29_33/0.45)] transition-transform hover:scale-105 md:right-6 md:bottom-6"
+>
+  <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2.4a9.6 9.6 0 0 0-8.3 14.4L2.4 21.6l4.9-1.3A9.6 9.6 0 1 0 12 2.4z" fill="#fff"></path>
+    <path
+      transform="translate(6.6 6.4) scale(0.46)"
+      d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+      fill="var(--color-whatsapp)"></path>
+  </svg>
+</a>
